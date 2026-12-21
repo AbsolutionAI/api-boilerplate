@@ -11,8 +11,8 @@ Client → Express (helmet, rate-limit) → routes
 ```
 
 ## Boundaries
-- **Standalone tool:** clone, `npm i`, `make smoke` / tests — no Aspen runtime required
-- **Grove:** optional API demo service on port 4000 in products profile
+- **Standalone:** clone, `npm i`, `make smoke` / tests — no extra services required
+- **Default port:** 4000 (override with `PORT`)
 
 ## Layout
 - `src/` — app entry and routes
