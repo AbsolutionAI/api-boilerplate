@@ -1,5 +1,17 @@
 node_modules
+npm-debug.log
 .env
+.env.*
+!.env.example
 *.db
 *.db-journal
 .git
+.github
+tests
+scripts
+docs
+media
+*.md
+Dockerfile
+.dockerignore
+Makefile

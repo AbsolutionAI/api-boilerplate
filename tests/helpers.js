@@ -4,10 +4,20 @@ import { fileURLToPath } from "node:url";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-/** Start the app on an ephemeral port against a throwaway SQLite DB. */
+/**
+ * Start the app on an ephemeral port against a throwaway database.
+ *
+ * By default this is a throwaway SQLite file (prisma/test.db). If
+ * TEST_DATABASE_URL is a Postgres URL (postgres:// or postgresql://), the
+ * tests run against that Postgres database instead and reset its schema.
+ * The Prisma provider must match the URL; CI aligns it beforehand with
+ * `node scripts/set-db-provider.js`.
+ */
 export async function startTestServer() {
   process.env.NODE_ENV = "test";
-  process.env.DATABASE_URL = "file:./test.db";
+  const pgUrl = process.env.TEST_DATABASE_URL || "";
+  const usePostgres = /^postgres(ql)?:\/\//.test(pgUrl);
+  process.env.DATABASE_URL = usePostgres ? pgUrl : "file:./test.db";
   process.env.JWT_SECRET = "test-secret-".padEnd(48, "x");
   process.env.RATE_LIMIT_MAX = "1000";
   execSync("npx prisma db push --skip-generate --force-reset --accept-data-loss", {
@@ -20,7 +30,7 @@ export async function startTestServer() {
     const s = app.listen(0, "127.0.0.1", () => resolve(s));
   });
   const base = `http://127.0.0.1:${server.address().port}`;
-  return { base, close: () => new Promise((r) => server.close(r)) };
+  return { base, db: usePostgres ? "postgresql" : "sqlite", close: () => new Promise((r) => server.close(r)) };
 }
 
 export async function json(base, method, url, body, token) {
