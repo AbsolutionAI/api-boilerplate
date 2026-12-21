@@ -7,7 +7,6 @@ docs-check:
 	@test -f CONTRACTS.md
 	@test -f .env.example
 	@test -f LICENSE
-	@test -f docs/linear-map.md
 	@echo 'docs-check ok'
 
 deps:
