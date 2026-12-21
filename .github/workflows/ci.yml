@@ -55,6 +55,6 @@ jobs:
       - name: Apply schema to Postgres
         run: npx prisma db push
       - name: Verify tables exist in Postgres
-        run: psql "$DATABASE_URL" -c '\dt' | tee /dev/stderr | grep -q '"User"'
+        run: psql "$DATABASE_URL" -c '\dt' | tee /dev/stderr | grep -qw User
       - name: Run full test suite against Postgres
         run: npm test
